@@ -1,0 +1,180 @@
+@import "tailwindcss" theme(static);
+@source "../views/";
+@source "../../app/";
+
+/* Reset body and html margins */
+html, body {
+  @apply m-0 p-0;
+}
+
+/* Remove underlines from all links globally */
+a {
+  text-decoration: none !important;
+}
+
+/* Remove WordPress admin bar spacing on frontend */
+body.admin-bar .banner.absolute {
+  top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+  body.admin-bar .banner.absolute {
+    top: 46px;
+  }
+}
+
+/* Mobile menu styling */
+.nav-primary-mobile ul li a {
+  @apply block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-100 transition-colors;
+}
+
+.home .nav-primary-mobile ul li a {
+  @apply text-white hover:text-orange-300 hover:bg-white/10;
+}
+
+.nav-primary-mobile ul li a.active {
+  @apply text-orange-600 bg-orange-100;
+}
+
+.home .nav-primary-mobile ul li a.active {
+  @apply text-orange-400 bg-orange-500/20;
+}
+
+/* Desktop menu styling */
+.nav a {
+  @apply text-gray-700 hover:text-orange-600 font-medium transition-colors relative;
+}
+
+/* Homepage transparent header - white menu links */
+.home .nav a {
+  @apply text-white hover:text-orange-300;
+}
+
+.home .nav a::after {
+  @apply bg-orange-400;
+}
+
+.nav a::after {
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-orange-600 transition-all duration-300;
+  content: '';
+}
+
+.nav a:hover::after {
+  @apply w-full;
+}
+
+.nav a.active {
+  @apply text-orange-600;
+}
+
+.nav a.active::after {
+  @apply w-full;
+}
+
+/* Hero animations */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Background grid pattern */
+.bg-grid-white\/\[0\.05\] {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-orange-400 to-amber-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-orange-500 to-amber-700;
+}
+
+/* Fade in animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s ease-out;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 1s ease-out;
+}
+
+.animation-delay-300 {
+  animation-delay: 0.3s;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
