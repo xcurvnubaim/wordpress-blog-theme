@@ -1,23 +1,23 @@
 <article @php(post_class('h-entry'))>
-  <header>
+  {{-- <header>
     <h1 class="p-name">
       {!! $title !!}
     </h1>
 
     @include('partials.entry-meta')
-  </header>
+  </header> --}}
 
-  <div class="e-content">
+  <div class="wp-content-wrapper e-content w-full">
     @php(the_content())
   </div>
 
   @if ($pagination())
-    <footer>
+    <footer class="w-full">
       <nav class="page-nav" aria-label="Page">
         {!! $pagination !!}
       </nav>
     </footer>
   @endif
 
-  @php(comments_template())
+  {{-- @php(comments_template()) --}}
 </article>

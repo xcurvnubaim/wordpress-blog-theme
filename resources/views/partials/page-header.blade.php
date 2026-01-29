@@ -1,14 +1,14 @@
 @if (is_front_page())
   <!-- Hero Layout for Home Page -->
-  <div class="relative overflow-hidden h-screen flex items-center justify-center -mt-20 ">
+  <div class="relative overflow-hidden h-screen flex items-center justify-center -mt-18">
     <!-- Background Image -->
     <div class="absolute inset-0 bg-cover bg-center bg-no-repeat bg-fixed" style="background-image: url('{{ $heroBackgroundImage }}');">
       <!-- Dark Overlay -->
-      <div class="absolute inset-0 bg-linear-to-b from-black/50 via-black/40 to-black/60"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60"></div>
     </div>
     
     <!-- Hero Content -->
-    <div class="relative z-10 px-4 sm:px-6 lg:px-8 w-full">
+    <div class="relative z-10 px-4 sm:px-6 lg:px-8 mt-12 w-full">
       <div class="text-center">
         <!-- Badge -->
         <div class="inline-flex items-center rounded-full px-4 py-1.5 text-sm font-medium bg-white/10 text-white backdrop-blur-sm border border-white/20 mb-8 animate-fade-in-down">
@@ -82,7 +82,9 @@
   </script>
 @else
   <!-- Page Header Layout for Other Pages -->
-  <div class="page-header bg-linear-to-r from-blue-600 to-indigo-600 text-white py-12 rounded-lg shadow-lg mb-8">
-    <h1 class="text-4xl font-bold">{!! $title !!}</h1>
+  <div id="header-content" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+    <div class="page-header bg-gradient-to-r from-orange-600 to-amber-600 text-white py-12 rounded-lg shadow-lg mb-8">
+      <h1 class="text-4xl font-bold px-4">{!! $title !!}</h1>
+    </div>
   </div>
 @endif

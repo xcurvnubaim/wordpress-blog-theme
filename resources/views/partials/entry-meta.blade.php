@@ -7,7 +7,7 @@
   <div class="flex items-center gap-2">
     <span class="text-gray-400">👤</span>
     <span>{{ __('By', 'sage') }}</span>
-    <a href="{{ get_author_posts_url(get_the_author_meta('ID')) }}" class="p-author h-card text-blue-600 hover:text-blue-700 font-medium">
+    <a href="{{ get_author_posts_url(get_the_author_meta('ID')) }}" class="p-author h-card text-orange-600 hover:text-orange-700 font-medium">
       {{ get_the_author() }}
     </a>
   </div>

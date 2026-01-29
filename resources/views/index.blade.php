@@ -13,11 +13,16 @@
     {!! get_search_form(false) !!}
   @endif
 
-  @while(have_posts()) @php(the_post())
-    @includeFirst(['partials.content-' . get_post_type(), 'partials.content'])
-  @endwhile
+  {{-- Vertical post list layout --}}
+  <div class="space-y-8 max-w-4xl mx-auto">
+    @while(have_posts()) @php(the_post())
+      @includeFirst(['partials.content-' . get_post_type(), 'partials.content'])
+    @endwhile
+  </div>
 
-  {!! get_the_posts_navigation() !!}
+  <div class="mt-12">
+    {!! get_the_posts_navigation() !!}
+  </div>
 @endsection
 
 @section('sidebar')

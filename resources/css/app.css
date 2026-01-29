@@ -25,37 +25,37 @@ body.admin-bar .banner.absolute {
 
 /* Mobile menu styling */
 .nav-primary-mobile ul li a {
-  @apply block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-100 transition-colors;
+  @apply block px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-amber-700 hover:bg-yellow-50 transition-colors;
 }
 
 .home .nav-primary-mobile ul li a {
-  @apply text-white hover:text-orange-300 hover:bg-white/10;
+  @apply text-white hover:text-yellow-200 hover:bg-white/10;
 }
 
 .nav-primary-mobile ul li a.active {
-  @apply text-orange-600 bg-orange-100;
+  @apply text-amber-700 bg-yellow-100;
 }
 
 .home .nav-primary-mobile ul li a.active {
-  @apply text-orange-400 bg-orange-500/20;
+  @apply text-yellow-300 bg-amber-700/30;
 }
 
 /* Desktop menu styling */
 .nav a {
-  @apply text-gray-700 hover:text-orange-600 font-medium transition-colors relative;
+  @apply text-gray-700 hover:text-amber-700 font-medium transition-colors relative;
 }
 
 /* Homepage transparent header - white menu links */
 .home .nav a {
-  @apply text-white hover:text-orange-300;
+  @apply text-white hover:text-yellow-200;
 }
 
 .home .nav a::after {
-  @apply bg-orange-400;
+  @apply bg-yellow-300;
 }
 
 .nav a::after {
-  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-orange-600 transition-all duration-300;
+  @apply absolute bottom-0 left-0 w-0 h-0.5 bg-amber-700 transition-all duration-300;
   content: '';
 }
 
@@ -64,7 +64,7 @@ body.admin-bar .banner.absolute {
 }
 
 .nav a.active {
-  @apply text-orange-600;
+  @apply text-amber-700;
 }
 
 .nav a.active::after {
@@ -112,7 +112,7 @@ html {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -120,11 +120,11 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-gradient-to-b from-orange-400 to-amber-600 rounded-full;
+  @apply bg-gradient-to-b from-yellow-500 to-amber-800 rounded-full;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  @apply from-orange-500 to-amber-700;
+  @apply from-yellow-600 to-amber-900;
 }
 
 /* Fade in animations */
@@ -177,4 +177,214 @@ html {
   animation-delay: 0.3s;
   opacity: 0;
   animation-fill-mode: forwards;
+}
+
+/* WordPress Gutenberg Block Editor Support */
+.wp-content-wrapper {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Default block spacing */
+.wp-content-wrapper > * {
+  max-width: 1280px; /* 80rem - matches max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .wp-content-wrapper > * {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wp-content-wrapper > * {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Full-width blocks - no constraints */
+.wp-content-wrapper > .alignfull,
+.wp-content-wrapper > .wp-block-cover.alignfull,
+.wp-content-wrapper > .wp-block-image.alignfull,
+.wp-content-wrapper > .wp-block-gallery.alignfull,
+.wp-content-wrapper > .wp-block-columns.alignfull {
+  max-width: 100%;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Wide blocks - 96rem width */
+.wp-content-wrapper > .alignwide,
+.wp-content-wrapper > .wp-block-cover.alignwide,
+.wp-content-wrapper > .wp-block-image.alignwide,
+.wp-content-wrapper > .wp-block-gallery.alignwide,
+.wp-content-wrapper > .wp-block-columns.alignwide {
+  max-width: 1536px; /* 96rem - matches max-w-screen-2xl */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Centered blocks */
+.wp-content-wrapper > .aligncenter,
+.wp-content-wrapper > .wp-block-image.aligncenter,
+.wp-content-wrapper > .wp-block-gallery.aligncenter {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Left/Right alignments */
+.wp-content-wrapper > .alignleft {
+  float: left;
+  margin-right: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.wp-content-wrapper > .alignright {
+  float: right;
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Gutenberg Block Typography */
+.wp-block-heading {
+  @apply font-bold leading-tight;
+}
+
+.wp-block-heading:where(h1) {
+  @apply text-4xl sm:text-5xl lg:text-6xl mb-6;
+}
+
+.wp-block-heading:where(h2) {
+  @apply text-3xl sm:text-4xl lg:text-5xl mb-5;
+}
+
+.wp-block-heading:where(h3) {
+  @apply text-2xl sm:text-3xl lg:text-4xl mb-4;
+}
+
+.wp-block-heading:where(h4) {
+  @apply text-xl sm:text-2xl lg:text-3xl mb-4;
+}
+
+.wp-block-heading:where(h5) {
+  @apply text-lg sm:text-xl lg:text-2xl mb-3;
+}
+
+.wp-block-heading:where(h6) {
+  @apply text-base sm:text-lg lg:text-xl mb-3;
+}
+
+.wp-block-heading.has-text-align-center {
+  @apply text-center;
+}
+
+.wp-block-heading.has-text-align-left {
+  @apply text-left;
+}
+
+.wp-block-heading.has-text-align-right {
+  @apply text-right;
+}
+
+/* Paragraph blocks */
+.wp-block-paragraph {
+  @apply mb-4 leading-relaxed;
+}
+
+.wp-block-paragraph.has-text-align-center {
+  @apply text-center;
+}
+
+.wp-block-paragraph.has-text-align-left {
+  @apply text-left;
+}
+
+.wp-block-paragraph.has-text-align-right {
+  @apply text-right;
+}
+
+.wp-block-paragraph.has-text-align-justify {
+  @apply text-justify;
+}
+
+/* Image blocks */
+.wp-block-image {
+  @apply mb-4;
+}
+
+.wp-block-image img {
+  @apply max-w-full h-auto;
+}
+
+.wp-block-image.aligncenter {
+  @apply text-center;
+}
+
+/* Buttons */
+.wp-block-button {
+  @apply mb-4;
+}
+
+.wp-block-button__link {
+  @apply inline-block px-6 py-3 rounded-lg font-medium transition-all duration-200;
+}
+
+/* Lists */
+.wp-block-list {
+  @apply mb-4 list-inside space-y-2;
+}
+
+/* Quote blocks */
+.wp-block-quote {
+  @apply border-l-4 border-amber-500 pl-4 py-2 italic mb-4;
+}
+
+/* Code blocks */
+.wp-block-code {
+  @apply bg-gray-100 p-4 rounded-lg overflow-x-auto mb-4 font-mono text-sm;
+}
+
+/* Separator */
+.wp-block-separator {
+  @apply border-0 border-t-2 border-gray-300 my-8;
+}
+
+.wp-block-separator.is-style-dots {
+  @apply text-center;
+}
+
+/* Columns */
+.wp-block-columns {
+  @apply flex flex-wrap gap-4 mb-4;
+}
+
+.wp-block-column {
+  @apply flex-1 min-w-0;
+}
+
+/* Group blocks */
+.wp-block-group {
+  @apply mb-4;
+}
+
+.wp-block-group.alignfull {
+  width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Cover block */
+.wp-block-cover {
+  @apply relative overflow-hidden;
 }
