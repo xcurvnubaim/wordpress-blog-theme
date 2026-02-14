@@ -54,6 +54,32 @@ add_filter('admin_head', function () {
 });
 
 /**
+ * Ensure Getwid styles load on frontend and editor when the plugin registers them.
+ *
+ * @return void
+ */
+add_action('enqueue_block_assets', function () {
+    if (wp_style_is('getwid-blocks', 'registered')) {
+        wp_enqueue_style('getwid-blocks');
+    }
+});
+
+/**
+ * Load Getwid editor styles in the block editor when available.
+ *
+ * @return void
+ */
+add_action('enqueue_block_editor_assets', function () {
+    if (wp_style_is('getwid-blocks-editor', 'registered')) {
+        wp_enqueue_style('getwid-blocks-editor');
+    }
+
+    if (wp_style_is('getwid-blocks', 'registered')) {
+        wp_enqueue_style('getwid-blocks');
+    }
+});
+
+/**
  * Use the generated theme.json file.
  *
  * @return string
