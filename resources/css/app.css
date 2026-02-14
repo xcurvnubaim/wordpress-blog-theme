@@ -297,6 +297,11 @@ html {
   @apply text-right;
 }
 
+/* Getwid post carousel headings */
+.wp-block-getwid-post-carousel__post-title {
+  @apply font-bold;
+}
+
 /* Paragraph blocks */
 .wp-block-paragraph {
   @apply mb-4 leading-relaxed;
